@@ -9,6 +9,9 @@ Create user called colin and add to the wheel group
 - adduser colin
 - passwd colin
 - usermod -aG wheel colin  
+Disable root ssh:
+- sudo vi /etc/ssh/sshd_config
+- change "PermitRootLogin" to no
 
 Configure fw01's SNMP Service:
 - on wks01 go to the web page https://10.0.5.2 and log in to pfsense with credentials admin/pfsense  
@@ -24,4 +27,11 @@ Configure nmon01:
 - DNS: 10.0.5.5
 - Search domains: colin.local
 - Hostname: nmon01-colin  
-On mgmt01-colin create A and PTR record
+On mgmt01-colin create A and PTR record  
+Create user called colin and add to the wheel group
+- adduser colin
+- passwd colin
+- usermod -aG wheel colin  
+Disable root ssh:
+- sudo vi /etc/ssh/sshd_config
+- change "PermitRootLogin" to no
