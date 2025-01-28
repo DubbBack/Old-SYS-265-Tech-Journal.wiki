@@ -4,5 +4,14 @@ Set up web01:
 - DNS servers 10.0.5.5
 - Search Domains: colin.local
 - Hostname: web01-colin  
-Create user called colin and ad to the wheel group
-- 
+Create user called colin and add to the wheel group
+- adduser colin
+- passwd colin
+- usermod -aG wheel colin  
+
+Configure fw01's SNMP Service:
+- on wks01 go to the web page https://10.0.5.2 and log in to pfsense with credentials admin/pfsense  
+Configure SNMP
+- three lined drop down menu Services -> SNMP
+- configure like below 
+![Screenshot 2025-01-28 131156](https://github.com/user-attachments/assets/aadfaf95-9227-43df-a800-8d3239d5a921)
