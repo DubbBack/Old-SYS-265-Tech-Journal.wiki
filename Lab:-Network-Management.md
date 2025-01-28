@@ -15,3 +15,7 @@ Configure SNMP
 - three lined drop down menu Services -> SNMP
 - configure like below 
 ![Screenshot 2025-01-28 131156](https://github.com/user-attachments/assets/aadfaf95-9227-43df-a800-8d3239d5a921)
+click round arrow to restart service  
+![Screenshot 2025-01-28 131528](https://github.com/user-attachments/assets/dbf7cfa5-54dc-4400-b0f2-49eeea0b4899)
+
+
