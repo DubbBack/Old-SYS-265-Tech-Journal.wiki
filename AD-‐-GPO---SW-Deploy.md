@@ -19,4 +19,6 @@ foreach ($user in $users) {
     Move-ADObject -Identity $userDN -TargetPath "OU=NewOU,DC=example,DC=com"  
 }  
 
- 
+Searching Event Log with Powershell:  
+List newer classic logs with the command: Get-EventLog -LogName System -Newest 10  
+list newer modern logs with the command: Get-WinEvent -LogName System -MaxEvents 20
