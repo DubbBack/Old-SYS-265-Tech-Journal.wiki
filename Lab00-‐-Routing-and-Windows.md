@@ -28,3 +28,24 @@ begin configuring fw01
 - Preferred DNS: 10.0.5.2
 - Computer Name:  ad01-colin
 - Manual Windows Update
+Installing AD on Server Core:
+- Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+- Install-ADDSForest -DomainName colin.local
+### MGMT01 Setup:
+- User = Administraitor
+- Pass = DubbBack4Days!
+- Updates = Manuel
+- ip = 10.0.5.10
+- subnet = 255.255.255.0
+- Gateway = 10.0.5.2
+- DNS server = 10.0.5.2
+- Hostname = mgmt01-colin
+### Create User and Admin Accounts on MGMT01
+Basic User
+- colin.woodrow@colin.local
+- Ch@mpl@1n!25
+Administator
+- colin.woodrow-adm@colin.local
+- DubbBack4Days!
+
+- Admin
