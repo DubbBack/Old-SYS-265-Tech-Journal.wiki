@@ -19,3 +19,12 @@ begin configuring fw01
 - Domain name = colin.local
 - Primary DNS = 8.8.8.8
 - Admin Password = Ch@mpl@1n!25
+### AD01 Setup:
+- Net Adapter = LAN
+- Admin Password = DubbBack4Days!
+- IP = 10.0.5.5
+- Netmask: 255.255.255.0
+- Gateway: 10.0.5.2
+- Preferred DNS: 10.0.5.2
+- Computer Name:  ad01-colin
+- Manual Windows Update
