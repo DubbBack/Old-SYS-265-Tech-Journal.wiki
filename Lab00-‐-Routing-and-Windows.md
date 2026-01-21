@@ -43,7 +43,7 @@ Installing AD on Server Core:
 ### Create User and Admin Accounts on MGMT01
 Basic User
 - colin.woodrow@colin.local
-- Ch@mpl@1n!25
+- Ch@mpl@1n!25  
 Administator
 - colin.woodrow-adm@colin.local
 - DubbBack4Days!
