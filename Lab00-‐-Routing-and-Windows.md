@@ -21,7 +21,8 @@ begin configuring fw01
 - Admin Password = Ch@mpl@1n!25
 ### AD01 Setup:
 - Net Adapter = LAN
-- Admin Password = DubbBack4Days!
+- User = Administraitor
+- Pass = DubbBack4Days!
 - IP = 10.0.5.5
 - Netmask: 255.255.255.0
 - Gateway: 10.0.5.2
