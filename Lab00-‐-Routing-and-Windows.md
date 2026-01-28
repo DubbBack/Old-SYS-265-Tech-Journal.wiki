@@ -49,4 +49,30 @@ Administator
 - colin.woodrow-adm@colin.local
 - DubbBack4Days!
 
-- Admin
+### Create AAA and PTR records -  
+
+## Deliverables:
+
+Go ahead and join wks01 to the domain as your Named Domain user. Q:What needs to be changed to facilitate these changes? You need to change the primary dns so it points to 10.0.5.5 
+Deliverable 1:  Invoke PowerShell on mgmt01 and query the Active Directory for your three Windows computers:
+<img width="630" height="514" alt="image" src="https://github.com/user-attachments/assets/981d5f5f-b183-413c-96ec-fcdd79032291" />  
+  
+Deliverable 2:  Enumerate your two named Domain Users (adjust filter for your name)
+<img width="726" height="411" alt="image" src="https://github.com/user-attachments/assets/e2f18bbb-067e-46b6-b239-b742d874f697" />  
+
+Deliverable 3:  Print your DNS Server address and DNS A Records.
+<img width="894" height="360" alt="image" src="https://github.com/user-attachments/assets/1cccb7bb-d8e0-4363-8745-56b91995b9e6" />  
+
+Deliverable 4:  Check the first 3 hops of your route.  Your network route should go through fw01's LAN interface(10.0.5.2) to the WAN default gateway 10.0.17.2 and then out through the CYBER.LOCAL default gateway on the 192.168.4.0/24 Network.  You can use the PowerShell or the traditional tracert method.  Provide a screenshot. 
+<img width="918" height="401" alt="image" src="https://github.com/user-attachments/assets/271655e0-184c-4d40-b111-de812ed465c2" />  
+
+Deliverable 5:  Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.  Provide the command and the output PTR records.  Here's what the output should look like:
+``` 
+Get-DnsServerZone -ComputerName ad01-colin | Where-Object {$_.IsReverseLookupZone} | Select-Object ZoneName
+```
+```
+Get-DnsServerResourceRecord -ZoneName "5.0.10.in-addr.arpa" -ComputerName ad01-colin -RRType PTR
+```
+<img width="919" height="144" alt="image" src="https://github.com/user-attachments/assets/e490dbba-9f78-456f-9ad9-b2a0f5a3f269" />
+
+
