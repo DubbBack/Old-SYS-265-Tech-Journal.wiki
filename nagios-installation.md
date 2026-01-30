@@ -49,3 +49,19 @@ groupadd nagcmd
 usermod -aG nagcmd nagios
 usermod -aG nagcmd apache
 ```
+Step 11:
+```
+make install
+make install-init
+make install-commandmode
+make install-config
+make install-webconf
+```
+Step 12:
+```
+systemctl enable httpd
+systemctl enable nagios
+systemctl start httpd
+systemctl status httpd #to ensure httpd is running
+systemctl start nagios
+firewall-cmd --zone=public --add-port=80/tcp --permanent
