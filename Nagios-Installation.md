@@ -127,3 +127,8 @@ Make sure you have the correct permissions to edit the file:
 Allow TCP port 12489 through the Windows firewall:  
 Path to Windows Firewall: Server Manager -> Tools -> Windows Advanced Firewall Defender  
 Then, create a new inbound rule that allows TCP Port 12489 to establish connections  
+### Now back in the nagios server (nmon01) cd into the libexec directory  
+```
+cd /usr/local/nagios/libexec
+ls
+```
