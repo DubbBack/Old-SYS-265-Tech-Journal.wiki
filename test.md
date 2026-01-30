@@ -14,9 +14,9 @@ cd /tmp
 wget --output-document="nagioscore.tar.gz" $(wget -q -O - https://api.github.com/repos/NagiosEnterprises/nagioscore/releases/latest  | grep '"browser_download_url":' | grep -o 'https://[^"]*')
 tar xzf nagioscore.tar.gz
 cd /tmp/nagios-*
-sudo dnf -y install openssl-devel
-sudo dnf -y groupinstall "Development Tools"
-sudo dnf -y install gcc glibc glibc-common wget unzip httpd php gd gd-devel perl make net-snmp net-snmp-utils
+dnf -y install openssl-devel
+dnf -y groupinstall "Development Tools"
+dnf -y install gcc glibc glibc-common wget unzip httpd php gd gd-devel perl make net-snmp net-snmp-utils
 cd /tmp/nagios-4.5.11
 ./configure --with-command-group=nagcmd
 make all
