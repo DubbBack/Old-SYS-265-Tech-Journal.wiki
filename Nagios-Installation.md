@@ -171,11 +171,14 @@ vi windowsserver.cfg
 ```
 ### Once inside windowsserver.cfg edit the template to look like the screenshots below.
 <img width="625" height="443" alt="image" src="https://github.com/user-attachments/assets/9a2a9997-3aa1-4e9f-8bb1-8be13adaeb0e" />  
-<img width="624" height="617" alt="image" src="https://github.com/user-attachments/assets/4c286ce2-977a-4994-b06b-80dde2cd4f3b" />  
+<img width="624" height="617" alt="image" src="https://github.com/user-attachments/assets/4c286ce2-977a-4994-b06b-80dde2cd4f3b" /> 
+
 Change the function inside commands.cfg within the current directory  
 <img width="627" height="95" alt="image" src="https://github.com/user-attachments/assets/013357de-32c7-449e-9eba-58eea25e5c10" />  
-### Finally, vi for /usr/local/nagios/etc/nagios.cfg
-<img width="620" height="570" alt="image" src="https://github.com/user-attachments/assets/ca205afa-eaf5-41ec-9b39-9d0d2447a5d6" />  
+
+### Finally, vi for /usr/local/nagios/etc/nagios.cfg  
+<img width="620" height="570" alt="image" src="https://github.com/user-attachments/assets/ca205afa-eaf5-41ec-9b39-9d0d2447a5d6" />   
+
 ```
 systemctl restart nagios
 ```
