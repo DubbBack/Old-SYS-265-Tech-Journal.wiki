@@ -102,3 +102,14 @@ Step Three:
 make && sudo make install
 systemctl restart nagios
 ```
+Fix Error:
+```
+chown -R nagios:nagcmd /usr/local/nagios/var
+chmod -R 2775 /usr/local/nagios/var
+setsebool -P httpd_unified 1
+setsebool -P httpd_can_network_connect 1
+chcon -R -t httpd_sys_rw_content_t /usr/local/nagios/var/rw
+setenforce 1
+systemctl restart httpd
+systemctl restart nagios
+```
