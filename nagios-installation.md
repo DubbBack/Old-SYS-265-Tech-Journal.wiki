@@ -113,3 +113,7 @@ setenforce 1
 systemctl restart httpd
 systemctl restart nagios
 ```
+## Managing Nagios
+### For a Windows Device:
+Download the “NSCP-0.11.8-x64.msi  
+https://github.com/mickem/nscp/releases/tag/0.11.8  
