@@ -115,7 +115,6 @@ systemctl restart nagios
 ```
 ## Managing Nagios
 ### For a Windows Device:
-Download the “NSCP-0.11.8-x64.msi  
-https://github.com/mickem/nscp/releases/tag/0.11.8  
+Download the “NSCP-0.11.8-x64.msi from https://github.com/mickem/nscp/releases/tag/0.11.8  
 When landing on the page below, enter the same options  
 <img width="624" height="490" alt="image" src="https://github.com/user-attachments/assets/1c43593c-a8ca-4db9-aa38-88165d9d44f2" />  
