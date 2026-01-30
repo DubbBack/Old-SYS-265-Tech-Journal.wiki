@@ -2,3 +2,10 @@
 sudo cp -a /usr/local/nagios/etc/objects/windowsserver.cfg /usr/local/nagios/etc/objects/windowsserver.cfg.bak.$(date +%F_%H%M) 2>/dev/null
 sudo cp -a /usr/local/nagios/etc/objects/windows.cfg /usr/local/nagios/etc/objects/windowsserver.cfg
 ```
+```
+cd /tmp/nagios-4.5.11
+sudo make install-config
+```
+```
+ls -la /usr/local/nagios/etc/objects
+```
