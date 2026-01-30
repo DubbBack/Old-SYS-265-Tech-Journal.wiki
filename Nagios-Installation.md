@@ -117,10 +117,13 @@ systemctl restart nagios
 ### For a Windows Device:
 Download the “NSCP-0.11.8-x64.msi from https://github.com/mickem/nscp/releases/tag/0.11.8  
 When landing on the page below, enter the same options  
-Also check the box that says   
+Also, check the box that says   
 <img width="624" height="490" alt="image" src="https://github.com/user-attachments/assets/1c43593c-a8ca-4db9-aa38-88165d9d44f2" />  
 If this page does not pop up, you will have to add them manually:  
 This is the path to the file you must edit C:\Program Files\NSClient++   
 The file is called nsclient.ini and the Type is Configuration Settings  
 Make sure you have the correct permissions to edit the file:  
-<img width="230" height="293" alt="image" src="https://github.com/user-attachments/assets/bbb3a3ee-f9e4-4bf8-a53d-b64cc14856b7" />
+<img width="230" height="293" alt="image" src="https://github.com/user-attachments/assets/bbb3a3ee-f9e4-4bf8-a53d-b64cc14856b7" />  
+Allow TCP port 12489 through the Windows firewall:  
+Path to Windows Firewall: Server Manager -> Tools -> Windows Advanced Firewall Defender  
+Then, create a new inbound rule that allows TCP Port 12489 to establish connections  
