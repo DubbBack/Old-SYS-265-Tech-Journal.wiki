@@ -96,6 +96,9 @@ wget https://nagios-plugins.org/download/nagios-plugins-2.4.6.tar.gz
 tar xzf nagios-plugins-2.4.6.tar.gz
 cd nagios-plugins-2.4.6
 ```
+Step Three:
+```
 ./configure --with-nagios-user=nagios --with-nagios-group=nagios --with-openssl
 make && sudo make install
 systemctl restart nagios
+```
