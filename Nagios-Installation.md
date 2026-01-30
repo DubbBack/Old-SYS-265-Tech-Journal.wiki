@@ -119,3 +119,6 @@ Download the “NSCP-0.11.8-x64.msi from https://github.com/mickem/nscp/releases
 When landing on the page below, enter the same options  
 Also check the box that says   
 <img width="624" height="490" alt="image" src="https://github.com/user-attachments/assets/1c43593c-a8ca-4db9-aa38-88165d9d44f2" />  
+If this page does not pop up, you will have to add them manually:  
+This is the path to the file you must edit. Make sure you have the correct permissions to edit the file:  
+<img width="230" height="293" alt="image" src="https://github.com/user-attachments/assets/bbb3a3ee-f9e4-4bf8-a53d-b64cc14856b7" />
