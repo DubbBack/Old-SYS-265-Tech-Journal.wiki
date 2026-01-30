@@ -1,6 +1,9 @@
 ## Installing Nagios Core
+Step One:
 ```
 sudo -i
+```
+```
 dnf update -y 
 dnf install gcc -y
 dnf install perl -y
