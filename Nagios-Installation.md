@@ -169,3 +169,5 @@ cp windows.cfg windowsserver.cfg
 ```
 vi windowsserver.cfg
 ```
+### Once inside windowsserver.cfg edit the template to look like the screenshots below.
+<img width="625" height="443" alt="image" src="https://github.com/user-attachments/assets/9a2a9997-3aa1-4e9f-8bb1-8be13adaeb0e" />
