@@ -3,7 +3,7 @@ Step One:
 ```
 sudo -i
 ```
-# Aslong as you are logged in to root this will exicute with no issues
+# Aslong as you are logged in to root this will execute with no issues
 ```
 dnf update -y 
 dnf install gcc -y
