@@ -45,6 +45,7 @@ Step 9:
 ```
 make all
 ```
+If this works then you know everything up to this point is right  
 Step 10:
 ```
 useradd nagios
@@ -74,3 +75,27 @@ Step 13:
 ```
 htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin
 ```
+## Installing Plugins:
+Step One: 
+```
+dnf install -y 
+dnf install -y gcc glibc glibc-common 
+dnf install -y openssl-devel
+dnf install -y make
+dnf install -y perl
+dnf install -y net-snmp net-snmp-utils 
+dnf install -y net-snmp-devel 
+dnf install -y gettext 
+dnf install -y autoconf 
+dnf install -y automake
+```
+Step Two:
+```
+cd /tmp
+wget https://nagios-plugins.org/download/nagios-plugins-2.4.6.tar.gz
+tar xzf nagios-plugins-2.4.6.tar.gz
+cd nagios-plugins-2.4.6
+```
+./configure --with-nagios-user=nagios --with-nagios-group=nagios --with-openssl
+make && sudo make install
+systemctl restart nagios
