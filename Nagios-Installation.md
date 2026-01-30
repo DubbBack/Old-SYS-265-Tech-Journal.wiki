@@ -134,7 +134,7 @@ ls
 ```
 An attempt can then be made to check the system uptime for the Windows Server system:
 ```
-./check_nt -H 10.0.5.10 -s SYS265forLife! -p 12489 -v UPTIME
+./check_nt -H 10.0.5.10 -s NSclientpasswd -p 12489 -v UPTIME
 ```
 
 ```
