@@ -38,3 +38,14 @@ Step 8:
 cd /tmp/nagios-4.5.11
 ./configure --with-command-group=nagcmd
 ```
+Step 9:
+```
+make all
+```
+Step 10:
+```
+useradd nagios
+groupadd nagcmd 
+usermod -aG nagcmd nagios
+usermod -aG nagcmd apache
+```
