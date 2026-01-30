@@ -124,9 +124,7 @@ This is the path to the file you must edit C:\Program Files\NSClient++
 The file is called nsclient.ini and the Type is Configuration Settings  
 Make sure you have the correct permissions to edit the file:  
 <img width="230" height="293" alt="image" src="https://github.com/user-attachments/assets/bbb3a3ee-f9e4-4bf8-a53d-b64cc14856b7" />  
-Allow TCP port 12489 through the Windows firewall:  
-Path to Windows Firewall: Server Manager -> Tools -> Windows Advanced Firewall Defender  
-Then, create a new inbound rule that allows TCP Port 12489 to establish connections  
+Allow TCP port 12489 through the Windows firewall:    
 ```
 New-NetFirewallRule -DisplayName "Allow NSClient++ 12489 Inbound" `
   -Direction Inbound -Action Allow -Protocol TCP -LocalPort 12489 `
@@ -141,7 +139,20 @@ An attempt can then be made to check the system uptime for the Windows Server sy
 ```
 ./check_nt -H 10.0.5.10 -s NSclientpasswd -p 12489 -v UPTIME
 ```
-
+If this fails try this:  
+```
+Get-Service nscp
+Start-Service nscp
+``` 
+Confirm that nagios.ini is configured like the image above
+```
+Restart-Service nscp
+netstat -ano | findstr :12489
+```
+Then, on Nagios (nmon01), enter this command. If it returns correctly, then you can try the check again.
+```
+nc -vz 10.0.5.10 12489
+```
 ```
 cd /usr/local/nagios/etc
 ls
