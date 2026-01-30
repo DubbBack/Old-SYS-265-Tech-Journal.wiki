@@ -12,3 +12,7 @@ ls -la /usr/local/nagios/etc/objects
 ```
 grep -n "cfg_file\|cfg_dir" /usr/local/nagios/etc/nagios.cfg
 ```
+```
+sudo /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
+```
+```
