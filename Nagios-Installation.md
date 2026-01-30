@@ -132,3 +132,24 @@ Then, create a new inbound rule that allows TCP Port 12489 to establish connecti
 cd /usr/local/nagios/libexec
 ls
 ```
+An attempt can then be made to check the system uptime for the Windows Server system:
+```
+./check_nt -H 10.0.5.10 -s SYS265forLife! -p 12489 -v UPTIME
+```
+
+```
+cd /usr/local/nagios/etc
+ls
+```
+
+```
+cd ./objects
+ls
+```
+
+```
+cp windows.cfg windowsserver.cfg
+```
+```
+vi windowsserver.cfg
+```
