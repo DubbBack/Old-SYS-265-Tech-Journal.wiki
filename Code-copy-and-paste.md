@@ -9,3 +9,6 @@ sudo make install-config
 ```
 ls -la /usr/local/nagios/etc/objects
 ```
+```
+grep -n "cfg_file\|cfg_dir" /usr/local/nagios/etc/nagios.cfg
+```
