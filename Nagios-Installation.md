@@ -31,30 +31,27 @@ cd /tmp/nagios-*
 Step 6:
 ```
 dnf -y install openssl-devel
-```
-Step 7:
-```
 dnf -y groupinstall "Development Tools"
 dnf -y install gcc glibc glibc-common wget unzip httpd php gd gd-devel perl make net-snmp net-snmp-utils
 ```
-Step 8:
+Step 7:
 ```
 cd /tmp/nagios-4.5.11
 ./configure --with-command-group=nagcmd
 ```
-Step 9:
+Step 8:
 ```
 make all
 ```
 If this works then you know everything up to this point is right  
-Step 10:
+Step 9:
 ```
 useradd nagios
 groupadd nagcmd 
 usermod -aG nagcmd nagios
 usermod -aG nagcmd apache
 ```
-Step 11:
+Step 10:
 ```
 make install
 make install-init
@@ -62,7 +59,7 @@ make install-commandmode
 make install-config
 make install-webconf
 ```
-Step 12:
+Step 11:
 ```
 systemctl enable httpd
 systemctl enable nagios
@@ -71,7 +68,7 @@ systemctl start nagios
 firewall-cmd --zone=public --add-port=80/tcp --permanent
 firewall-cmd --reload
 ```
-Step 13:
+Step 12:
 ```
 htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin
 ```
