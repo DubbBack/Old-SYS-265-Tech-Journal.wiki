@@ -277,3 +277,6 @@ vi /usr/local/nagios/etc/nagios.cfg
 ```
 <img width="597" height="585" alt="image" src="https://github.com/user-attachments/assets/69c3f3d3-0cd2-451c-9835-b49567a5b3b8" />  
 
+```
+systemctl restart nagios
+```
