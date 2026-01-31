@@ -252,7 +252,7 @@ cd /usr/lib64/nagios/plugins
 ./check_nrpe -H 10.0.5.200
 ```
 ```
-/usr/local/nagios/etc/objects
+cd /usr/local/nagios/etc/objects
 cp windowsserver.cfg linuxserver.cfg
 vi linuxserver.cfg
 ```
