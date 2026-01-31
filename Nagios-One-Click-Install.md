@@ -33,7 +33,6 @@ make install-webconf
 systemctl enable httpd
 systemctl enable nagios
 systemctl start httpd
-systemctl status httpd #to ensure httpd is running
 systemctl start nagios
 firewall-cmd --zone=public --add-port=80/tcp --permanent
 firewall-cmd --reload
