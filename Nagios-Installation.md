@@ -129,6 +129,9 @@ New-NetFirewallRule -DisplayName "Allow NSClient++ 12489 Inbound" `
   -Direction Inbound -Action Allow -Protocol TCP -LocalPort 12489 `
   -Profile Domain
 ```
+```
+nc -vz 10.0.5.10 12489
+```
 ### Now back in the nagios server (nmon01) cd into the libexec directory  
 ```
 cd /usr/local/nagios/libexec
