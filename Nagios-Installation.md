@@ -264,7 +264,7 @@ Comment out this part and makes sure you change anything that is referancing the
 
 
 ```
-vi commands.cnf
+vi commands.cfg
 ```
 <img width="594" height="155" alt="image" src="https://github.com/user-attachments/assets/c92dcc87-bdbd-4f27-a533-0cf510114fbb" />  
 
