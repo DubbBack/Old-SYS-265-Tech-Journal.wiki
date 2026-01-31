@@ -10,6 +10,7 @@ dnf install perl -y
 dnf install httpd -y
 dnf install php php-cli php-common php-gd php-mbstring php-mysqlnd -y
 dnf install wget -y
+dnf -y install nmap-ncat
 ```
 Step 2:
 ```
