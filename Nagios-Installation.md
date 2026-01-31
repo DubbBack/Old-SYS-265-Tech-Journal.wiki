@@ -232,4 +232,38 @@ vi /usr/local/nagios/etc/nrpe.cfg
 ```
 The Nagios servers IP address should be entered into the nrpe configfile, remember to un comment it andchange the server address to 0.0.0.0.  
 <img width="619" height="244" alt="image" src="https://github.com/user-attachments/assets/f06cbc5c-221f-41a1-bb69-633fea60c72c" />  
+```
+firewall-cmd --zone=public --add-port=5666/tcp --permanent
+firewall-cmd --reload
+Sudo vi /usr/local/nagios/etc/nrpe.cfg
+```
+Uncomment the command for check_disk and replace the ending with the hardcoded disk space check  
+<img width="621" height="424" alt="image" src="https://github.com/user-attachments/assets/67f42b27-6772-4d76-bf24-f5b75cde7c8a" />  
+
+```
+systemctl start nrpe
+```
+### begin adding it to the Nagios dashboard
+```
+dnf install epel-release -y
+dnf makecache
+dnf install nagios-plugins-nrpe -y
+cd /usr/lib64/nagios/plugins
+./check_nrpe -H 10.0.5.200
+```
+```
+/usr/local/nagios/etc/objects
+cp windowsserver.cfg linuxserver.cfg
+vi linuxserver.cfg
+```
+<img width="563" height="580" alt="image" src="https://github.com/user-attachments/assets/6f53c407-30a2-4dc7-a77b-531bb450ddfe" />  
+<img width="623" height="611" alt="image" src="https://github.com/user-attachments/assets/4df83d00-ddee-4404-b5ae-8c9683d5be4b" />  
+```
+vi commands.cnf
+```
+<img width="594" height="155" alt="image" src="https://github.com/user-attachments/assets/c92dcc87-bdbd-4f27-a533-0cf510114fbb" />
+```
+vi /usr/local/nagios/etc/nagios.cfg
+```
+<img width="597" height="585" alt="image" src="https://github.com/user-attachments/assets/69c3f3d3-0cd2-451c-9835-b49567a5b3b8" />
 
