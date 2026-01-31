@@ -230,3 +230,6 @@ make install-init
 systemctl enable nrpe
 vi /usr/local/nagios/etc/nrpe.cfg
 ```
+The Nagios servers IP address should be entered into the nrpe configfile, remember to un comment it andchange the server address to 0.0.0.0.  
+<img width="619" height="244" alt="image" src="https://github.com/user-attachments/assets/f06cbc5c-221f-41a1-bb69-633fea60c72c" />  
+
