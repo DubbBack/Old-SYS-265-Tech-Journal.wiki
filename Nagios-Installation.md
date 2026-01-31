@@ -192,30 +192,41 @@ If it restarts then you have mgmt in the list of host in the nagios dashboard.
 ## For a Linux Device: (web01)
 Enter the following commands
 ```
-Sudo dnf install -y epel-release
-Sudo dnf install -y perl
-Sudo dnf upgrade -y
-sudo dnf install -y wget
+sudo -i
+```
+```
+dnf install -y epel-release
+dnf install -y perl
+dnf upgrade -y
+dnf install -y wget
 dnf install -y automake autoconf gcc gd gd-devel gettext glibc glibc-common make net-snmp net-snmp-utils openssl-devel tar wget
-Sudo useradd nagios
-Sudo passwd nagios
+```
+```
+useradd nagios
+passwd nagios
 wget --output-document="nagios-plugins.tar.gz" $(wget -q -O - https://api.github.com/repos/nagios-plugins/nagios-plugins/releases/latest  | grep '"browser_download_url":' | grep -o 'https://[^"]*')
+```
+```
 tar -xf nagios-plugins.tar.gz
 cd nagios-plugins-2.4.12/
 ./configure
-Sudo make
-Sudo make install
-sudo chown nagios.nagios /usr/local/nagios
-sudo chown -R nagios.nagios /usr/local/nagios/libexec
-sudo wget https://github.com/NagiosEnterprises/nrpe/releases/download/nrpe-4.1.3/nrpe-4.1.3.tar.gz
+```
+```
+make
+make install
+chown nagios.nagios /usr/local/nagios
+chown -R nagios.nagios /usr/local/nagios/libexec
+wget https://github.com/NagiosEnterprises/nrpe/releases/download/nrpe-4.1.3/nrpe-4.1.3.tar.gz
 tar -xf ./nrpe-4.1.3.tar.gz
+```
+```
 cd nrpe-4.1.3/
-sudo ./configure
-Sudo make all
-sudo make install-config
-sudo make install-daemon
-sudo make install-plugin
-Sudo make install-init
-sudo systemctl enable nrpe
-Sudo vi /usr/local/nagios/etc/nrpe.cfg
+./configure
+make all
+make install-config
+make install-daemon
+make install-plugin
+make install-init
+systemctl enable nrpe
+vi /usr/local/nagios/etc/nrpe.cfg
 ```
