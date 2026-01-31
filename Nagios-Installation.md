@@ -244,6 +244,7 @@ Uncomment the command for check_disk and replace the ending with the hardcoded d
 systemctl start nrpe
 ```
 ### begin adding it to the Nagios dashboard
+Switch back over to the nagios server nmon01  
 ```
 dnf install epel-release -y
 dnf makecache
