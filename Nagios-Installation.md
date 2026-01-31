@@ -130,7 +130,7 @@ New-NetFirewallRule -DisplayName "Allow NSClient++ 12489 Inbound" `
   -Profile Domain
 ```
 ```
-nc -vz 10.0.5.10 12489
+netstat -ano | findstr :12489
 ```
 ### Now back in the nagios server (nmon01) cd into the libexec directory  
 ```
