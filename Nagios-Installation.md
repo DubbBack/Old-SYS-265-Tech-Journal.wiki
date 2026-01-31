@@ -260,7 +260,7 @@ vi linuxserver.cfg
 <img width="563" height="580" alt="image" src="https://github.com/user-attachments/assets/6f53c407-30a2-4dc7-a77b-531bb450ddfe" />  
 <img width="623" height="611" alt="image" src="https://github.com/user-attachments/assets/4df83d00-ddee-4404-b5ae-8c9683d5be4b" />  
 Comment out this part and makes sure you change anything that is referancing the windows system to linux  
-<img width="793" height="263" alt="image" src="https://github.com/user-attachments/assets/5802da5e-1e73-4e82-9588-11cdf2df67e5" />
+<img width="783" height="257" alt="image" src="https://github.com/user-attachments/assets/f4873b2b-aaca-4a99-bc97-00bcea7fc111" />  
 
 
 ```
