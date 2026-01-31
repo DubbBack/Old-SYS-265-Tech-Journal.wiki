@@ -280,3 +280,5 @@ vi /usr/local/nagios/etc/nagios.cfg
 ```
 systemctl restart nagios
 ```
+## If everything is done right your dashboard should look something like this:
+<img width="994" height="699" alt="image" src="https://github.com/user-attachments/assets/dbd581c1-c6ae-4ba7-ba07-8f28af452a2b" />
