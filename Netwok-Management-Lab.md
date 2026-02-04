@@ -83,6 +83,13 @@ Invoke-Command -ComputerName ad01-colin -ScriptBlock {
 Verify the rule exists  
 ```
 Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Get-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" |
+    Get-NetFirewallPortFilter
+}
+```
+Set the firewall rule  
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
   Set-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" -RemoteAddress 10.0.5.2
 }
 ```
