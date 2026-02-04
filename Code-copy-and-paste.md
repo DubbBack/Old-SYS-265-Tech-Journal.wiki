@@ -78,3 +78,22 @@ Mgmt connectivity test:
 ```
 Get-WinEvent -ComputerName AD01 -LogName System -MaxEvents 5
 ```
+$namedUser = "$env:USERDOMAIN\$env:USERNAME"
+
+$netCfg = Get-NetIPConfiguration |
+    Where-Object { $_.NetAdapter.Status -eq "Up" -and $_.IPv4DefaultGateway -ne $null } |
+    Select-Object -First 1
+
+$ipv4 = $netCfg.IPv4Address.IPAddress
+
+$dhcpServer = (ipconfig /all | Select-String -Pattern "DHCP Server").ToString().Split(":")[-1].Trim()
+
+$gateway = $netCfg.IPv4DefaultGateway.NextHop
+
+$dnsServers = ($netCfg.DnsServer.ServerAddresses -join ", ")
+
+Write-Host "Named Domain User : $namedUser"
+Write-Host "IPv4 Address      : $ipv4"
+Write-Host "DHCP Server's IP  : $dhcpServer"
+Write-Host "Gateway's IP      : $gateway"
+Write-Host "DNS's IP          : $dnsServers"
