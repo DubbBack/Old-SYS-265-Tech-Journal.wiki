@@ -31,15 +31,22 @@ snmpwalk -Os -c SYS265 -v2c fw01-colin system
 Take a screenshot of the output that shows some of the SNMP values from fw01 (note the nslookup to make sure of the hostname).  The output should look similar to this:
 <img width="596" height="391" alt="image" src="https://github.com/user-attachments/assets/b98f60c3-0d3e-43eb-8d4b-7c43a3a601fd" />  
 
-Install SNMPD (a SNMP Server) on web01
-By now you should be remotely managing your Linux systems from MGMT01 via PuTTY or Powershell/SSH and a named sudo account.
-The default snmp configuration does not suit our purpose. Make a backup copy of /etc/snmp/snmpd.conf and create a new/blank version.  
+## Install SNMPD (a SNMP Server) on web01:
+By now you should be remotely managing your Linux systems from MGMT01 via PuTTY or Powershell/SSH and a named sudo account.  
+The default snmp configuration does not suit our purpose. Make a backup copy of /etc/snmp/snmpd.conf 
+### and create a new/blank version.   
 - Edit your new snmpd.conf to reflect the following contents (these should be the only four lines in the file)
 - enable and start the snmpd service
 - check the status of the snmpd service and debug any errors
 - allow port 161/udp or the snmp service through the firewall permanently
- 
-- From nmon01, query web01
+- From nmon01, query web01  
+These commands will allow you to install and configure snmp on web01
+```
+yum install net-snmp-utils net-snmp
+cp /etc/snmp/snmpd.conf /etc/snmp/outdated-snmp.conf
+rm snmpd.conf
+vi snmpd.conf
+```
 
 ### Deliverable 2.  Provide the output from the following command run on nmon01.  
 <img width="843" height="295" alt="image" src="https://github.com/user-attachments/assets/f1ade795-790b-49b2-bee9-ed95845156b1" />  
