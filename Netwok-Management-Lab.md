@@ -129,7 +129,11 @@ In Server Manager go to Add Roles and Features and check the features:
 * SNMP Service
 
 Remote Computer Management does not work immediately for our remote AD01 Server due to firewall restrictions as seen in the error message.
-
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True
+}
+```
 
 
 You will need to fix this by invoking a remote PowerShell session with AD01 from mgmt01.  
@@ -141,23 +145,18 @@ Change the firewall rules by enabling the "Remote Event Log Management" Firewall
 Try your Remote Computer Management session again and the error should go away.
 
 SNMP Service Security Properties on AD01
+* Adjust the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01.
+* Restart the SNMP Service on ad01
 
-
-
-
-Adjust the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01.
- 
-Restart the SNMP Service on ad01
-Query AD01 from nmon01
+### Query AD01 from nmon01  
 From nmon01, find out how much snmp information is available.  In this case, 11843 lines were returned from the SNMP query to ad01.
 
 
 Deliverable 3.  Provide the output of the SNMP system values on ad01 with the following command
+<img width="713" height="128" alt="image" src="https://github.com/user-attachments/assets/f2e3490c-dd9b-4e33-9daf-403feb22a307" />  
 
-
-Capturing snmp packets nmon01->web01
-On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII](https://en.wikipedia.org/wiki/ASCII) format.
-
-On nmon01, run your previous system query against web01.
+### Capturing snmp packets nmon01->web01
+On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII (https://en.wikipedia.org/wiki/ASCII) format.  
+* On nmon01, run your previous system query against web01.
 
 Deliverable 4.  Provide a screenshot from the tcpdump session on web01 that shows the clear text community string.  Remember, anyone in a position to grab packets between nmon01 and the target can see this string.
