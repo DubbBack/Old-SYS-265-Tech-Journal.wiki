@@ -73,9 +73,17 @@ Restart SNMP Service
 ### Allow SNMP through the Windows Firewall on AD01:  
 Remote PowerShell (run on MGMT01)  
 Open the firewall to allow snmp:  
+Create the SNMP inbound firewall rule on AD01:  
 ```
-Invoke-Command -ComputerName AD01 -ScriptBlock {
-  Enable-NetFirewallRule -DisplayGroup "SNMP"
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  New-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" `
+    -Direction Inbound -Protocol UDP -LocalPort 161 -Action Allow -Profile Any
+}
+```
+Verify the rule exists  
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Set-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" -RemoteAddress 10.0.5.2
 }
 ```
 
