@@ -47,12 +47,38 @@ cp /etc/snmp/snmpd.conf /etc/snmp/outdated-snmp.conf
 rm snmpd.conf
 vi snmpd.conf
 ```
-
+in the empty file you created put these lines:  
+<img width="475" height="167" alt="image" src="https://github.com/user-attachments/assets/fa324d5e-5af1-44e9-b375-fa9622712892" />  
+Then restart the snmpd service and try an snmpwalk for web01 from NMON01:  
+```
+systemctl restart snmpd
+snmpwalk -Os -c SYS265 -v2c web01-colin system
+```
 ### Deliverable 2.  Provide the output from the following command run on nmon01.  
 <img width="843" height="295" alt="image" src="https://github.com/user-attachments/assets/f1ade795-790b-49b2-bee9-ed95845156b1" />  
 
 ## Install SNMP Service on AD01
 - Figure out how to install the SNMP Service Feature on AD01 using Server Manager on MGMT
+
+- On MGMT01 open server manager and add the feature to ad01 for snmp: 
+- Configuring SNMP on mgmt open services.msc -> connect to another computer: AD01 -> Confirm SNMP service running
+- Next, go to compmgmt.msc -> connect to another computer: AD01
+- got to Services and Applications -> services -> SNMP service properties -> Security tab:  
+
+### Add new community name: 
+SYS 265   
+Select Accept SNMP packets from these hosts  
+Add: 10.0.5.2 (fw01-colin)  
+Restart SNMP Service  
+### Allow SNMP through the Windows Firewall on AD01:  
+Remote PowerShell (run on MGMT01)  
+Open the firewall to allow snmp:  
+```
+Invoke-Command -ComputerName AD01 -ScriptBlock {
+  Enable-NetFirewallRule -DisplayGroup "SNMP"
+}
+```
+
 ## Install SNMP Tools on MGMT01
 - Figure out how to install the SNMP-Tools Remote Administration Feature on MGM01
 - Enable Remote Management on AD01
