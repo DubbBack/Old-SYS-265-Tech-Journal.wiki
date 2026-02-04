@@ -61,3 +61,12 @@ Run on nmon
 ```
 getent hosts ad01-colin
 ```
+### Install SNMP Service on MGMT01
+Open a remote powershell session from mgmt to ad
+```
+Enter-PSSession -ComputerName ad01-colin
+```
+Enable firewall group:
+```
+Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True
+```
