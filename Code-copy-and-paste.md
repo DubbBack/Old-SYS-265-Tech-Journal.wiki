@@ -46,3 +46,18 @@ Invoke-Command -ComputerName ad01-colin -ScriptBlock {
   Restart-Service SNMP
 }
 ```
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Get-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" |
+    Get-NetFirewallAddressFilter | Select-Object RemoteAddress
+}
+```
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Set-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" -RemoteAddress 10.0.5.2,10.0.5.11
+}
+```
+Run on nmon
+```
+getent hosts ad01-colin
+```
