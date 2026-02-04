@@ -74,3 +74,7 @@ Exit PS session:
 ```
 Exit-PSSession
 ```
+Mgmt connectivity test:
+```
+Get-WinEvent -ComputerName AD01 -LogName System -MaxEvents 5
+```
