@@ -16,3 +16,8 @@ grep -n "cfg_file\|cfg_dir" /usr/local/nagios/etc/nagios.cfg
 sudo /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
 ```
 ```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters\ValidCommunities" -ErrorAction SilentlyContinue
+  Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters\PermittedManagers" -ErrorAction SilentlyContinue
+}
+```
