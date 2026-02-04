@@ -30,3 +30,14 @@ Deliverable 2: You want to display some relevant data elements, the way you want
 - Gateway’s IP 
 - DNS’s IP
 
+Open Notepad++ as an administrator: create this file  
+<img width="837" height="485" alt="image" src="https://github.com/user-attachments/assets/269814ce-e5da-452f-9203-3c5c83b69146" />  
+
+In powershell input this command:
+```
+C:\Users|colin.woodrow-adm\Documents\dhcp_check.ps1
+```
+<img width="621" height="141" alt="image" src="https://github.com/user-attachments/assets/b09646b1-f227-4fc7-8a1d-835bebd96efc" />  
+
+
+
