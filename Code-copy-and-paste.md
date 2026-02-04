@@ -70,3 +70,7 @@ Enable firewall group:
 ```
 Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True
 ```
+Exit PS session:
+```
+Exit-PSSession
+```
