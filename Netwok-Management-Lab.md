@@ -93,6 +93,30 @@ Invoke-Command -ComputerName ad01-colin -ScriptBlock {
   Set-NetFirewallRule -DisplayName "Allow SNMP In (UDP 161)" -RemoteAddress 10.0.5.2
 }
 ```
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  $mgr = "10.0.5.11"
+  $path = "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters\PermittedManagers"
+
+  $props = (Get-ItemProperty -Path $path).PSObject.Properties
+  $existing = $props | Where-Object { $_.Name -match '^\d+$' } | Select-Object -ExpandProperty Value
+
+  if ($existing -contains $mgr) {
+    "PermittedManagers already contains $mgr"
+  } else {
+    $nums = $props | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { [int]$_.Name }
+    $next = if ($nums) { ($nums | Measure-Object -Maximum).Maximum + 1 } else { 1 }
+    New-ItemProperty -Path $path -Name "$next" -Value $mgr -PropertyType String -Force | Out-Null
+    "Added PermittedManager #$next = $mgr"
+  }
+
+  Restart-Service SNMP
+}
+```
+On nmon try and snmpwalk for ad01:
+```
+snmpwalk -os -c SYS265 -v2c 10.0.5.5 system
+```
 
 ## Install SNMP Tools on MGMT01
 - Figure out how to install the SNMP-Tools Remote Administration Feature on MGM01
