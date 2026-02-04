@@ -1,23 +1,32 @@
 ### 1) Enable DHCP Server per interface
+pfSense GUI:  
+Services → DHCP Server  
+Choose the interface LAN  
+Check Enable DHCP server  
+Set pool range (.150-.175)  
 
-pfSense GUI:
+### 2) Set DHCP options
+Gateway: 10.0.5.2  
+DNS servers: 10.0.5.5
+Domain name: colin.local
 
-Services → DHCP Server
+Log into WKS01 as your named domain admin.  
+Open an elevated PowerShell (Run as Administrator).
+```
+whoami
+ipconfig /all
+```
+Deliverable 1: Log into wks01 as your named domain admin and configure the Network Adapter such that the IP address and DNS server are retrieved automatically from your new DHCP server.
+<img width="664" height="527" alt="image" src="https://github.com/user-attachments/assets/cf124f11-e803-4845-830f-4db683b7d6ae" />  
 
-Choose the interface (LAN/OPT/DMZ)
 
-Check Enable DHCP server
 
-Set pool range (e.g., 10.0.5.50–10.0.5.200)
 
-2) Set DHCP options
 
-Gateway: usually auto = pfSense interface IP (e.g., 10.0.5.2)
+Deliverable 2: You want to display some relevant data elements, the way you want to (instead of default screen outputs). Create a focused Powershell script “dhcp_check.ps1” (with relevant code comments) which provides at least the relevant data elements below: 
+- Named Domain User
+- IPv4 Address 
+- DHCP Server’s IP 
+- Gateway’s IP 
+- DNS’s IP
 
-DNS servers: set to AD01’s IP if you want domain name resolution
-
-Domain name: set your AD domain (e.g., colin.local)
-
-3) Static mappings (optional)
-
-Use DHCP Static Mappings for servers/printers
