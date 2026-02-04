@@ -26,3 +26,23 @@ Invoke-Command -ComputerName ad01-colin -ScriptBlock {
     Get-NetFirewallPortFilter
 }
 ```
+```
+Invoke-Command -ComputerName ad01-colin -ScriptBlock {
+  $mgr = "10.0.5.11"
+  $path = "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters\PermittedManagers"
+
+  $props = (Get-ItemProperty -Path $path).PSObject.Properties
+  $existing = $props | Where-Object { $_.Name -match '^\d+$' } | Select-Object -ExpandProperty Value
+
+  if ($existing -contains $mgr) {
+    "PermittedManagers already contains $mgr"
+  } else {
+    $nums = $props | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { [int]$_.Name }
+    $next = if ($nums) { ($nums | Measure-Object -Maximum).Maximum + 1 } else { 1 }
+    New-ItemProperty -Path $path -Name "$next" -Value $mgr -PropertyType String -Force | Out-Null
+    "Added PermittedManager #$next = $mgr"
+  }
+
+  Restart-Service SNMP
+}
+```
