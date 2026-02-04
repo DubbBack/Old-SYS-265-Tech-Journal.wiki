@@ -78,6 +78,7 @@ Mgmt connectivity test:
 ```
 Get-WinEvent -ComputerName AD01 -LogName System -MaxEvents 5
 ```
+```
 $namedUser = "$env:USERDOMAIN\$env:USERNAME"
 
 $netCfg = Get-NetIPConfiguration |
@@ -97,3 +98,4 @@ Write-Host "IPv4 Address      : $ipv4"
 Write-Host "DHCP Server's IP  : $dhcpServer"
 Write-Host "Gateway's IP      : $gateway"
 Write-Host "DNS's IP          : $dnsServers"
+```
