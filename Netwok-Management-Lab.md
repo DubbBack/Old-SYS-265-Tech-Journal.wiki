@@ -157,6 +157,16 @@ Deliverable 3.  Provide the output of the SNMP system values on ad01 with the fo
 
 ### Capturing snmp packets nmon01->web01
 On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII (https://en.wikipedia.org/wiki/ASCII) format.  
-* On nmon01, run your previous system query against web01.
-
+### On nmon01, run your previous system query against web01.
+```
+dnf install -y tcpdump
+```
+```
+tcpdump -i ens18 -nn -vv -A -c 10 '(udp port 161 or tcp port 161) and host 10.0.5.11'
+```
+### On nmon01: 
+```
+snmpwalk -v2c -c SYS265 10.0.5.200 system
+```
+If you are seeing packets under the tcpdump then you know that its working
 Deliverable 4.  Provide a screenshot from the tcpdump session on web01 that shows the clear text community string.  Remember, anyone in a position to grab packets between nmon01 and the target can see this string.
