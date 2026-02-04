@@ -121,6 +121,13 @@ snmpwalk -os -c SYS265 -v2c 10.0.5.5 system
 ## Install SNMP Tools on MGMT01
 - Figure out how to install the SNMP-Tools Remote Administration Feature on MGM01
 - Enable Remote Management on AD01
+### Install SNMP Tools
+In Server Manager go to Add Roles and Features and check the features:
+* Remote Server Administration Tools
+* > Feature Administration Tools
+* > Role Administration
+* SNMP Service
+
 Remote Computer Management does not work immediately for our remote AD01 Server due to firewall restrictions as seen in the error message.
 
 
